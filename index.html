@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución de la Pobreza Regional</title>
+    <style>
+        /* Estilos generales y tipografía limpia */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333333;
+            margin: 0;
+            padding: 30px 5%; /* Márgenes a los lados para que no toque los bordes */
+            background-color: #ffffff;
+        }
+
+        /* Estilo editorial New York Times para el título */
+        h1 {
+            font-family: 'Georgia', Times, serif;
+            color: #121212;
+            font-size: 2.8rem;
+            border-bottom: 2px solid #121212;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+
+        .byline {
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Sistema de columnas */
+        .container {
+            display: flex;
+            gap: 40px; /* Espacio entre el mapa y los controles */
+            flex-wrap: wrap; /* Permite que se adapte en celulares */
+        }
+
+        /* El mapa ocupa el 75% (3 partes) */
+        .col-mapa {
+            flex: 3;
+            min-width: 300px; /* Para que no se encoja demasiado en pantallas chicas */
+        }
+
+        /* El texto y botones ocupan el 25% (1 parte) */
+        .col-texto {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Estilo del Iframe del mapa */
+        iframe {
+            width: 100%;
+            height: 1100px; /* Altura ajustada para que Chile no se corte */
+            border: none;
+        }
+
+        /* Estilo de los botones (Radio) */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .radio-group label {
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-group input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2); /* Hace el botón un poco más grande y fácil de clickear */
+            cursor: pointer;
+        }
+
+        /* Nota al pie */
+        .nota {
+            margin-top: -20px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Evolución de la pobreza regional a través del tiempo</h1>
+    <div class="byline"><b>Por Rodrigo Olagnier y María Fernanda Banderas</b> | Actualizado en abril de 2026</div>
+
+    <div class="container">
+        
+        <div class="col-mapa">
+            <iframe id="mapa-datawrapper" title="Tasa de pobreza por ingresos" aria-label="Mapa coroplético" src="https://datawrapper.dwcdn.net/wxYi4/4/" scrolling="no" frameborder="0" data-external="1"></iframe>
+            
+        </div>
+
+        <div class="col-texto">
+            <p><i>Una mirada interactiva a cómo ha fluctuado la tasa de pobreza por ingresos a lo largo de casi una década.</i></p>
+            
+            <p><b>Selecciona un año:</b></p>
+            
+            <div class="radio-group">
+                <label><input type="radio" name="year" value="2015" onchange="cambiarMapa('https://datawrapper.dwcdn.net/GpBOx/4/', '2015')"> 2015</label>
+                <label><input type="radio" name="year" value="2017" onchange="cambiarMapa('https://datawrapper.dwcdn.net/rB9EQ/3/', '2017')"> 2017</label>
+                <label><input type="radio" name="year" value="2020" onchange="cambiarMapa('https://datawrapper.dwcdn.net/Y674C/2/', '2020')"> 2020</label>
+                <label><input type="radio" name="year" value="2022" onchange="cambiarMapa('https://datawrapper.dwcdn.net/x1F1F/2/', '2022')"> 2022</label>
+                <label><input type="radio" name="year" value="2024" onchange="cambiarMapa('https://datawrapper.dwcdn.net/wxYi4/4/', '2024')" checked> 2024</label>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function cambiarMapa(url, año) {
+            // Cambia la fuente (src) del mapa
+            document.getElementById('mapa-datawrapper').src = url;
+            // Actualiza el texto de la nota metodológica
+            document.getElementById('texto-año').innerText = año;
+        }
+    </script>
+
+</body>
+</html>
